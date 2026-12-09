@@ -26,8 +26,8 @@
     },
     {
       "id": "5",
-      "english": "What do you want",
-      "yoruba": "Kilotufe",
+      "english": "Of course not",
+      "yoruba": "Beeko",
       "retention": 1
     },
     {
@@ -35,6 +35,12 @@
       "english": "What do you want?",
       "yoruba": "Kilo tu fe",
       "retention": 1
+    },
+    {
+      "id": "4hzRAR_2g-Y",
+      "english": "Good Morning",
+      "yoruba": "Ekaaro",
+      "retention": 0
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,7 +1,9 @@
 import { useEffect, useState, useRef } from "react"
 import './CardMaker.css'
-import vocabCards from './db/VocabCards.json'
+import fetchData from "./utils/fetchData.jsx";
 
+
+// TODO: FIX RELOADING ISSUE. EVERY TIME I ADD A CARD IT NAVIGATES RIGHT BACK TO CARD MAKER, MAYBE A PROBLEM WITH NavPending
 const translate = async (text) => {
     if (!text) return '';
     try {
@@ -17,6 +19,10 @@ const translate = async (text) => {
         return '';
     }
 };
+
+const API_URL = 'http://localhost:3000/flashcards';
+
+
 function CardMaker({ onCardAdded , editCard}) {
 
     const [isTranslate, setIsTranslate] = useState(true);
@@ -26,18 +32,28 @@ function CardMaker({ onCardAdded , editCard}) {
     const [translatedWord, setTranslatedWord] = useState(editCard?.english || '');
     const [pendingNav, setPendingNav] = useState(false);
 
-    const [vocabCard, setVocabCard] = useState(() => {
-        const saved = localStorage.getItem('vocabCards');
-        return saved ? JSON.parse(saved) : vocabCards;
-    });
+    // Vocab cards
+    const [vocabCards, setVocabCards] = useState([]);
+    const [error, setError] = useState(null);
+
+    useEffect(() =>{
+        const doFetch = async () => {
+            const [data, error] = await fetchData(`${API_URL}`);
+            if (data) setVocabCards(data);
+            if (error) setError(error);
+
+        };
+        doFetch();
+    }, []);
+
 
     useEffect(() => {
-        localStorage.setItem('vocabCards', JSON.stringify(vocabCard));
+        /*localStorage.setItem('vocabCards', JSON.stringify(vocabCards));*/
         if (pendingNav) {
             setPendingNav(false);
             onCardAdded();
         }
-    }, [vocabCard]);
+    }, [vocabCards]);
 
     const debounceTimer = useRef(null);
 
@@ -67,7 +83,32 @@ function CardMaker({ onCardAdded , editCard}) {
             setEnglishWord(translation);
         }
     }
-    function handleAddCard(e) {
+
+
+    // PUT: Update an old card obj with a new card object
+    async function UpdateData(card) {
+        const resp = await fetch(`${API_URL}/${card.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            // Card is undefined
+            body: JSON.stringify(card)
+        });
+        return resp.ok;
+    }
+
+    // POST: Add a new card object
+
+    async function AddData(card) {
+        const resp = await fetch(`${API_URL}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            // Card is undefined
+            body: JSON.stringify(card)
+        });
+        return resp.ok;
+    }
+    
+    async function handleAddCard(e) {
         e.preventDefault();
 
         const newCard = {
@@ -77,9 +118,15 @@ function CardMaker({ onCardAdded , editCard}) {
             retention: retention
         };
         if (editCard) {
-            setVocabCard(prev => prev.map(c => c.id === editCard.id ? newCard : c));
+            const ok = await UpdateData(newCard);
+            if (!ok) return console.error('Update failed');
+            setVocabCards(c => c.id === editCard.id ? newCard : c)
+
         } else {
-            setVocabCard(prev => [...prev, newCard]);
+            const ok = await AddData(newCard);
+            if (!ok) return console.error('Update failed');
+            setVocabCards(prev => [...prev, newCard]);
+
         }
         setEnglishWord('');
         setYorubaWord('');
