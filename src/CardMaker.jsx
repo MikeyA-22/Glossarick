@@ -3,7 +3,7 @@ import './CardMaker.css'
 import fetchData from "./utils/fetchData.jsx";
 
 
-// TODO: FIX RELOADING ISSUE. EVERY TIME I ADD A CARD IT NAVIGATES RIGHT BACK TO CARD MAKER, MAYBE A PROBLEM WITH NavPending
+
 const translate = async (text) => {
     if (!text) return '';
     try {
@@ -52,6 +52,7 @@ function CardMaker({ onCardAdded , editCard}) {
         if (pendingNav) {
             setPendingNav(false);
             onCardAdded();
+
         }
     }, [vocabCards]);
 
@@ -97,7 +98,6 @@ function CardMaker({ onCardAdded , editCard}) {
     }
 
     // POST: Add a new card object
-
     async function AddData(card) {
         const resp = await fetch(`${API_URL}`, {
             method: 'POST',
@@ -107,7 +107,9 @@ function CardMaker({ onCardAdded , editCard}) {
         });
         return resp.ok;
     }
-    
+
+
+    // Handle the two different card adding scenarios
     async function handleAddCard(e) {
         e.preventDefault();
 
@@ -120,7 +122,8 @@ function CardMaker({ onCardAdded , editCard}) {
         if (editCard) {
             const ok = await UpdateData(newCard);
             if (!ok) return console.error('Update failed');
-            setVocabCards(c => c.id === editCard.id ? newCard : c)
+
+            setVocabCards(prev => prev.map(c => c.id === editCard.id ? newCard : c));
 
         } else {
             const ok = await AddData(newCard);

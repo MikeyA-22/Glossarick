@@ -41,6 +41,24 @@
       "english": "Good Morning",
       "yoruba": "Ekaaro",
       "retention": 0
+    },
+    {
+      "id": "IkKrgc5-e6w",
+      "english": "We",
+      "yoruba": "Awa",
+      "retention": 0
+    },
+    {
+      "id": "85Pd_3vA7jc",
+      "english": "I love my mom",
+      "yoruba": "Mo ife mama Mi",
+      "retention": 0
+    },
+    {
+      "id": "dZfyTyW53U8",
+      "english": "Head",
+      "yoruba": "Ori",
+      "retention": 0
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
