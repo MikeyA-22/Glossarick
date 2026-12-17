@@ -19,7 +19,7 @@ const getCards = async () => {
         return await new Promise(function (resolve, reject) {
             pool.query("SELECT * FROM flashcards", (error, results) => {
                 if (error) {
-                    reject(error);
+                    return reject(error);
                 }
                 if (results && results.rows) {
                     resolve(results.rows);
@@ -44,7 +44,7 @@ const createCard = (body) => {
             [id, english, yoruba, retention],
             (error, results) => {
                 if (error) {
-                    reject(error);
+                    return reject(error);
                 }
                 if (results && results.rows) {
                     resolve(
@@ -66,7 +66,7 @@ const deleteCard = (id) => {
             [id],
             (error, results) => {
                 if (error) {
-                    reject(error);
+                    return reject(error);
                 }
                 resolve(`Card with ID: ${id} deleted`);
             }
@@ -77,13 +77,13 @@ const deleteCard = (id) => {
 //update a card
 const updateCard = (id, body) => {
     return new Promise(function (resolve, reject) {
-        const { id, english, yoruba, retention } = body;
+        const {english, yoruba, retention } = body;
         pool.query(
             "UPDATE flashcards SET english = $1, yoruba = $2, retention = $3 WHERE id = $4 RETURNING *",
-            [id, english, retention, id],
+            [english, yoruba, retention, id],
             (error, results) => {
                 if (error) {
-                    reject(error);
+                    return reject(error);
                 }
                 if (results && results.rows) {
                     resolve(`Card updated: ${JSON.stringify(results.rows[0])}`);
