@@ -20,7 +20,8 @@ const translate = async (text) => {
     }
 };
 
-const API_URL = 'http://localhost:3000/flashcards';
+const API_URL = 'http://localhost:3001';
+
 
 
 function CardMaker({ onCardAdded , editCard}) {
@@ -38,9 +39,10 @@ function CardMaker({ onCardAdded , editCard}) {
 
     useEffect(() =>{
         const doFetch = async () => {
-            const [data, error] = await fetchData(`${API_URL}`);
-            if (data) setVocabCards(data);
-            if (error) setError(error);
+            fetch(`${API_URL}`)
+                .then(response =>{ return response.json();
+                })
+                .then(data=> {setVocabCards(data)})
 
         };
         doFetch();
@@ -88,24 +90,37 @@ function CardMaker({ onCardAdded , editCard}) {
 
     // PUT: Update an old card obj with a new card object
     async function UpdateData(card) {
-        const resp = await fetch(`${API_URL}/${card.id}`, {
+        let id = card.id
+        let english = card.english
+        let yoruba = card.yoruba
+        let retention = card.retention
+
+        const resp = await fetch(`${API_URL}/flashcards/${card.id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             // Card is undefined
-            body: JSON.stringify(card)
+            body: JSON.stringify({english,yoruba,retention})
         });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         return resp.ok;
     }
 
     // POST: Add a new card object
     async function AddData(card) {
-        const resp = await fetch(`${API_URL}`, {
+        let id = card.id
+        let english = card.english
+        let yoruba = card.yoruba
+        let retention = card.retention
+        const resp = await fetch(`${API_URL}/flashcards/`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             // Card is undefined
-            body: JSON.stringify(card)
+            body: JSON.stringify({id,english,yoruba,retention})
         });
+
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         return resp.ok;
+
     }
 
 
