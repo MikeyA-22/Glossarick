@@ -14,12 +14,14 @@ const Flashcard = ({ flashcard, clickable, editCard, deleteCard}) => {
         }
     }
 
+
+
     // set the style dynamically using the backgroundColor state
     const style = {background: backgroundColor}
 
     if (!clickable) {
         return (
-            <li className="card card-row">
+            <li className="card-row">
                 <p>{text}</p>
                 <button onClick={() => editCard(flashcard)}>edit</button>
                 <button onClick={() => deleteCard(flashcard.id)}>delete</button>
@@ -29,7 +31,7 @@ const Flashcard = ({ flashcard, clickable, editCard, deleteCard}) => {
 
 
     return (
-        <li className="card card-row" onClick={flipCard} style={style}>
+        <li className="card-row" onClick={flipCard} style={style}>
             <p>{text}</p>
         </li>
     )
