@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import Flashcard from "./Flashcard.jsx";
+import updateData from "./utils/updateData.jsx";
 
 
 const API_URL = 'http://localhost:3001';
@@ -47,9 +48,12 @@ function Quiz({toList}){
     function Increment(correct){
         let updatedCorrect = correctCards;
         if (correct && hasNext){
-            if (cards[index].retention < 5) cards[index].retention++;
-            updatedCorrect = [...correctCards,cards[index]];
+            if (quizCards[index].retention < 5) quizCards[index].retention++;
+
+
+            updatedCorrect = [...correctCards,quizCards[index]];
             setCorrectCards(updatedCorrect);
+            updateData(quizCards[index], API_URL);
         }
         if(hasNext){
             setIndex(index+1);
@@ -60,6 +64,7 @@ function Quiz({toList}){
             if (correct){
                 if (cards[index].retention < 5) cards[index].retention++;
                 updatedCorrect = [...correctCards,cards[index]];
+                updateData(quizCards[index], API_URL);
             }
             setIsDisabled(true);
             setCorrectAnswers("Correct Answers: ");
@@ -96,11 +101,11 @@ function Quiz({toList}){
                 <button disabled={isDisabled} onClick={() => Increment(false)}>❌</button>
             </div>
             <button onClick={toList}>Back to List</button>
-            {/*<p> {correctAnswers} </p>
+            <p> {correctAnswers} </p>
             {correctAnswers && correctCards.map((card, index) => (
                 <p key={index}> {card.yoruba} : <progress value = {card.retention} max = {5}/>  </p>
 
-            ))}*/}
+            ))}
 
 
 

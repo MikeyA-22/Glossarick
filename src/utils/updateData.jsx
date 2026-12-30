@@ -1,4 +1,4 @@
-async function UpdateData(card) {
+async function updateData(card, API_URL) {
     let id = card.id
     let english = card.english
     let yoruba = card.yoruba
@@ -13,3 +13,5 @@ async function UpdateData(card) {
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     return resp.ok;
 }
+
+export default updateData
