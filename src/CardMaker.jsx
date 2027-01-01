@@ -106,7 +106,7 @@ function CardMaker({ onCardAdded , editCard}) {
             retention: retention
         };
         if (editCard) {
-            const ok = await updateData(newCard);
+            const ok = await updateData(newCard, API_URL);
             if (!ok) return console.error('Update failed');
 
             setVocabCards(prev => prev.map(c => c.id === editCard.id ? newCard : c));
