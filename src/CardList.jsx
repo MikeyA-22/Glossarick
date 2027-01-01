@@ -28,11 +28,7 @@ function CardList({backToList, editCard, startQuiz}) {
 
 
 
-    // Clear all cards, TODO: Make this usable
-    function handleClear() {
-        localStorage.removeItem('vocabCards');
-        setCards([]);
-    }
+
 
 
     // Delete card
