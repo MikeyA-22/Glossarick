@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import fetchData from "./utils/fetchData.jsx";
+import deleteData from "./utils/deleteData.jsx";
 import Flashcard from "./Flashcard.jsx";
+import DeleteData from "./utils/deleteData.jsx";
 
 
 
@@ -22,14 +24,7 @@ function CardList({backToList, editCard, startQuiz}) {
     }, []);
 
 
-    //update function to update VocabCards.json using DELETE method in json format if resp.ok is true then successfully delete else not success
-    async function DeleteData(id) {
-        const resp = await fetch(`${API_URL}/flashcards/${id}`, {
-            method: 'DELETE',
-            headers: { 'Content-Type': 'application/json' },
-        });
-        return resp.ok;
-    }
+
 
 
 
@@ -45,7 +40,7 @@ function CardList({backToList, editCard, startQuiz}) {
         const updated = cards.filter(card => card.id !== id);
         setCards(updated);
         /*localStorage.setItem('vocabCards', JSON.stringify(updated));*/
-        DeleteData(id);
+        DeleteData(id, API_URL)
 
 
     }

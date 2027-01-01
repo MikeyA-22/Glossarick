@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react"
 import './CardMaker.css'
 import fetchData from "./utils/fetchData.jsx";
+import updateData from "./utils/updateData.jsx";
 
 
 
@@ -88,40 +89,9 @@ function CardMaker({ onCardAdded , editCard}) {
     }
 
 
-    // PUT: Update an old card obj with a new card object
-    async function UpdateData(card) {
-        let id = card.id
-        let english = card.english
-        let yoruba = card.yoruba
-        let retention = card.retention
 
-        const resp = await fetch(`${API_URL}/flashcards/${card.id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            // Card is undefined
-            body: JSON.stringify({english,yoruba,retention})
-        });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        return resp.ok;
-    }
 
-    // POST: Add a new card object
-    async function AddData(card) {
-        let id = card.id
-        let english = card.english
-        let yoruba = card.yoruba
-        let retention = card.retention
-        const resp = await fetch(`${API_URL}/flashcards/`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            // Card is undefined
-            body: JSON.stringify({id,english,yoruba,retention})
-        });
 
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        return resp.ok;
-
-    }
 
 
     // Handle the two different card adding scenarios
@@ -135,13 +105,13 @@ function CardMaker({ onCardAdded , editCard}) {
             retention: retention
         };
         if (editCard) {
-            const ok = await UpdateData(newCard);
+            const ok = await updateData(newCard);
             if (!ok) return console.error('Update failed');
 
             setVocabCards(prev => prev.map(c => c.id === editCard.id ? newCard : c));
 
         } else {
-            const ok = await AddData(newCard);
+            const ok = await addData(newCard);
             if (!ok) return console.error('Update failed');
             setVocabCards(prev => [...prev, newCard]);
 
