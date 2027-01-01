@@ -1,12 +1,12 @@
 # Glossarick
 
-Glossarick is a flashcard app for learning **Yoruba** vocabulary. You can make cards with Yoruba phrases and their English meanings, browse and edit your deck, and quiz yourself. Each card has a retention score that goes up as you get it right.
+Glossarick is a flashcard app for learning the **Yoruba** language by practicing the vocabulary. You can make cards with Yoruba phrases and their English meanings, browse and edit your deck, and quiz yourself. Each card has a retention score that goes up as you get it right.
 
 ## Features
 
-- **Card Maker**: type a Yoruba word or phrase and get an English translation suggested as you type (uses Google Translate, with a 500 ms debounce). You can turn translation off with the checkbox and type the English yourself.
+- **Card Maker**: type a Yoruba word or phrase and get an English translation suggested as you type (uses Google Translate, with a 500 ms debounce). You can turn translation off with the checkbox and type the English yourself, as Google Translate may not always give accurate translations
 - **Card List**: browse, edit and delete your cards. The English side is struck through by default, so you can test yourself. Press **Translate** to show it.
-- **Quiz**: go through your deck one card at a time. Click a card to flip it between Yoruba and English, then mark yourself ✅ or ❌. A correct answer raises the card's retention score, up to a maximum of 5. At the end you see the cards you got right, each with a retention progress bar.
+- **Quiz**: go through your deck one card at a time. Click a card to flip it between Yoruba and English, then mark yourself right or wrong. A correct answer raises the card's retention score, up to a maximum of 5. At the end you see the cards you got right, each with a retention progress bar.
 
 ## Tech stack
 
