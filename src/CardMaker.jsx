@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react"
 import './CardMaker.css'
 import fetchData from "./utils/fetchData.jsx";
 import updateData from "./utils/updateData.jsx";
+import addData from "./utils/addData.jsx"
 
 
 
@@ -111,7 +112,7 @@ function CardMaker({ onCardAdded , editCard}) {
             setVocabCards(prev => prev.map(c => c.id === editCard.id ? newCard : c));
 
         } else {
-            const ok = await addData(newCard);
+            const ok = await addData(newCard, API_URL);
             if (!ok) return console.error('Update failed');
             setVocabCards(prev => [...prev, newCard]);
 

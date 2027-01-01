@@ -1,4 +1,4 @@
-async function addData(card) {
+async function addData(card, API_URL) {
     let id = card.id
     let english = card.english
     let yoruba = card.yoruba
@@ -14,3 +14,5 @@ async function addData(card) {
     return resp.ok;
 
 }
+
+export default addData
