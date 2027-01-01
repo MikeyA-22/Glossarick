@@ -62,8 +62,8 @@ function Quiz({toList}){
         }
         else{
             if (correct){
-                if (cards[index].retention < 5) cards[index].retention++;
-                updatedCorrect = [...correctCards,cards[index]];
+                if (quizCards[index].retention < 5) quizCards[index].retention++;
+                updatedCorrect = [...correctCards,quizCards[index]];
                 updateData(quizCards[index], API_URL);
             }
             setIsDisabled(true);
