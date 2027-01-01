@@ -3,7 +3,7 @@ import { useState } from 'react'
 const Flashcard = ({ flashcard, clickable, editCard, deleteCard, showTranslation}) => {
     const [text, setText] = useState(flashcard.yoruba)
     const [etext, setEText] = useState(flashcard.english)
-    const [backgroundColor, setBackgroundColor] = useState('lightblue')
+    const [backgroundColor, setBackgroundColor] = useState('darkblue')
 
     const flipCard = () => {
         if (text === flashcard.yoruba) { // show the answer
