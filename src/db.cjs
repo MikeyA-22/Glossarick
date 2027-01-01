@@ -17,7 +17,7 @@ pool.query('SELECT * FROM flashcards')
 const getCards = async () => {
     try {
         return await new Promise(function (resolve, reject) {
-            pool.query("SELECT * FROM flashcards", (error, results) => {
+            pool.query("SELECT * FROM flashcards ORDER BY LOWER(yoruba), id",(error, results) => {
                 if (error) {
                     return reject(error);
                 }
