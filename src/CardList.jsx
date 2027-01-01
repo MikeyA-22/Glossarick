@@ -11,7 +11,7 @@ import DeleteData from "./utils/deleteData.jsx";
 const API_URL = 'http://localhost:3001';
 
 // Function to render a list of cards
-function CardList({backToList, editCard, startQuiz}) {
+function CardList({backToList, editCard, startQuiz, translate}) {
 
     // keep cards blank, fetch it, then set it from there
     const [cards, setCards] = useState([]);
@@ -51,7 +51,7 @@ function CardList({backToList, editCard, startQuiz}) {
         <ul>
 
             {
-                cards.map((card) => (<Flashcard key = {card.id} flashcard = {card} clickable={false} editCard={editCard} deleteCard={deleteCard}/>))
+                cards.map((card) => (<Flashcard key = {card.id} flashcard = {card} clickable={false} editCard={editCard} deleteCard={deleteCard} showTranslation={translate}/>))
 
 
             }

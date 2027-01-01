@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
-const Flashcard = ({ flashcard, clickable, editCard, deleteCard}) => {
+const Flashcard = ({ flashcard, clickable, editCard, deleteCard, showTranslation}) => {
     const [text, setText] = useState(flashcard.yoruba)
+    const [etext, setEText] = useState(flashcard.english)
     const [backgroundColor, setBackgroundColor] = useState('lightblue')
 
     const flipCard = () => {
@@ -10,7 +11,7 @@ const Flashcard = ({ flashcard, clickable, editCard, deleteCard}) => {
             setBackgroundColor('lightgreen');
         } else {
             setText(flashcard.yoruba); // show the question
-            setBackgroundColor('lightblue');
+            setBackgroundColor('darkblue');
         }
     }
 
@@ -19,10 +20,21 @@ const Flashcard = ({ flashcard, clickable, editCard, deleteCard}) => {
     // set the style dynamically using the backgroundColor state
     const style = {background: backgroundColor}
 
-    if (!clickable) {
+    if (!clickable && showTranslation === true) {
         return (
             <li className="card-row">
-                <p>{text}</p>
+                <p> {text} : {etext} </p>
+
+                <button onClick={() => editCard(flashcard)}>edit</button>
+                <button onClick={() => deleteCard(flashcard.id)}>delete</button>
+            </li>
+        )
+    }
+    else if (!clickable){
+        return (
+            <li className="card-row">
+                <p> {text} : <span className="strike"> {etext} </span></p>
+
                 <button onClick={() => editCard(flashcard)}>edit</button>
                 <button onClick={() => deleteCard(flashcard.id)}>delete</button>
             </li>

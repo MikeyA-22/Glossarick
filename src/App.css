@@ -42,3 +42,31 @@
 .read-the-docs {
   color: #888;
 }
+
+.home-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.home-option {
+  flex: 1 1 200px;
+  max-width: 280px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.home-option h2 {
+  margin: 0 0 0.5rem;
+}
+
+.home-option p {
+  margin: 0;
+  opacity: 0.75;
+}
+
+.home-button {
+  margin-bottom: 1rem;
+}
